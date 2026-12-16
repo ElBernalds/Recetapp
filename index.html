@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
+<html lang="es"><head>
 <meta charset="UTF-8">
 <title>Recetario</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -52,15 +51,15 @@ details{margin-top:12px;font-size:.85rem}summary{cursor:pointer;color:var(--acce
 </style>
 </head>
 <body>
-<div id="app">
+<div id="app" class="">
 <aside>
 <h1>🍳 Recetario</h1>
 <input type="text" id="q" placeholder="Buscar receta o etiqueta…">
 <div id="list"></div>
 <div class="row"><button class="p" id="new">+ Nueva</button><button id="imp">Importar</button><button id="exp">Descargar recetario</button></div>
-<input type="file" id="file" accept=".json,.html,application/json,text/html" hidden>
+<input type="file" id="file" accept=".json,.html,application/json,text/html" hidden="">
 <div id="smsg" class="empty"></div>
-<div id="dirty" class="warn" hidden>Tienes cambios guardados solo en este dispositivo. Pulsa «Publicar en GitHub» para verlos en todos los dispositivos.</div>
+<div id="dirty" class="warn" hidden="">Tienes cambios guardados solo en este dispositivo. Pulsa «Publicar en GitHub» para verlos en todos los dispositivos.</div>
 <div class="row"><button id="pub">Publicar en GitHub</button></div>
 <details id="gh"><summary>Ajustes de GitHub</summary>
 <label class="l">Usuario</label><input type="text" id="g-o" autocomplete="off">
@@ -74,8 +73,39 @@ details{margin-top:12px;font-size:.85rem}summary{cursor:pointer;color:var(--acce
 </div>
 
 <script id="data" type="application/json">[
-{"id":"bolonesa-500","title":"Salsa boloñesa a cocción lenta (500 g por carne)","subtitle":"Por J. Kenji López-Alt (Serious Eats), escalada ×10/9 para olla de hierro fundido de 6,9 L","tags":["Horno 150 °C","Cocción 4 h 55 min","Rinde ~4,1–4,2 kg","9–11 raciones"],"ingredients":"**1,1 L** de caldo de pollo bajo en sal\n**33–50 g** (aprox. 5 sobres) de gelatina neutra en polvo\n**890 g** de tomates enteros pelados en lata (San Marzano)\n**250 g** de hígados de pollo finamente picados\n**67 ml** de aceite de oliva virgen extra\n**500 g** de vaca picada (aguja, ~20 % de grasa)\n**500 g** de cerdo picado (aguja o lomo, ~20 % de grasa)\n**500 g** de cordero picado (hombro, ~20 % de grasa)\n**67 g** de mantequilla sin sal\n**250 g** de panceta en dados pequeños\n**250 g** de cebolla grande finamente picada\n**250 g** de zanahorias finamente picadas\n**250 g** de apio finamente picado\n**4 o 5 dientes** de ajo picados\n**28 g** de salvia fresca picada\n**56 g** de perejil fresco picado (~28 g sofrito + ~28 g final)\n**530 ml** de vino blanco o tinto seco\n**260 ml** de leche entera\n**2 hojas** de laurel\n**260 ml** de nata para montar\n**95 g** de parmesano finamente rallado\n**33 ml** de salsa de pescado (tipo Red Boat)\nSal y pimienta negra recién molida\n**~1 kg** de pasta para servir (pappardelle, tagliatelle o penne)","steps":"Coloca la rejilla en posición media-baja y precalienta el horno a **150 °C**. Pon el **caldo** en una jarra grande y espolvorea la **gelatina**. Resérvalo. Tritura los **tomates** con batidora de brazo y, aparte, los **hígados** en un recipiente estrecho.\n\nCalienta el **aceite** en la olla (6,9 L) a fuego alto. Añade las tres carnes, salpimenta y cocina deshaciendo los grumos hasta que pierdan el color rosado, unos 10 min (si suelta mucho líquido, hazlo en dos tandas). Retira del fuego e incorpora los **hígados triturados**.\n\nMientras, en una sartén grande a fuego medio-alto cocina la **mantequilla** y la **panceta** unos 8 min, sin que se doren. Añade **cebolla, zanahoria, apio, ajo, salvia** y **la mitad del perejil (~28 g)** y saltea unos 8 min hasta que estén tiernos sin dorarse. Pasa todo a la carne.\n\nVuelve a poner la olla a fuego alto y cocina, removiendo, hasta que se evapore la mayor parte del líquido, unos 10 min más.\n\nAñade el **vino** y cocina hasta que se evapore casi del todo. Agrega el **caldo con gelatina**, los **tomates**, la **leche** y el **laurel**. Salpimenta suavemente.\n\nLleva a hervor suave y pasa la olla al horno, **destapada**. Cocina 3–4 h (puede necesitar algo más con esta cantidad), removiendo y despegando los bordes de vez en cuando, hasta que el líquido casi desaparezca y la salsa quede densa bajo una capa espesa de grasa. Si pasadas 4 h sigue líquida, termina en la placa a hervor vivo, removiendo.\n\nRetira con cuidado la grasa y deja unos **260 ml**. (Alternativa: enfría en la nevera toda la noche, quita la grasa solidificada y reserva esa cantidad para añadirla al recalentar.)\n\nIncorpora la **nata**, el **parmesano**, la **salsa de pescado** y el **perejil restante (~28 g)**. Lleva a ebullición removiendo para emulsionar. Rectifica de sal y pimienta. Se conserva 1 semana en la nevera o se congela.\n\nPara servir: calienta la salsa. Cuece la pasta en agua bien salada hasta que esté al dente y reserva ½ taza (~120 ml) del agua. Devuelve la pasta a la olla con la salsa justa para cubrirla y algo de agua de cocción. Cocina a fuego alto ~30 s hasta que espese y envuelva la pasta. Sirve con parmesano aparte.","note":"Escalada ×10/9 desde el original (450 g por carne). Los tiempos son los del original; con más volumen la reducción puede tardar 30–45 min más. Manipula la olla llena con manoplas firmes y una bandeja debajo.","updated":1765843200000},
-{"id":"consome-pollo","title":"Consomé de pollo asado","subtitle":"Por Ben Slater (Notes to Recipes)","tags":["Rinde ~2 L","Asado 200 °C, ~1 h","Olla a presión 2 h","Reposo toda la noche","Clarificado ~1 h"],"ingredients":"**1** pollo de corral entero\n**200 g** de alas de pollo, partidas\n**2** cebollas grandes con piel, en gajos\n**3** zanahorias grandes, troceadas\n**3** tallos de apio, troceados\n**20 g** de sal\n**10 g** de bicarbonato sódico\n**5 g** de glutamato monosódico (MSG)\nAceite neutro (unas 2 cucharadas)\nTallos de perejil (opcional)\nCortezas de parmesano (opcional)\n**200 g** de claras de huevo\n**10 g** de hierbas duras (romero y tomillo)\n**2 L** de agua","steps":"Precalienta el horno a **200 °C**. Despieza el pollo en muslos, contramuslos, pechugas y alas. Tapa las **pechugas** y guárdalas en la nevera para el día siguiente.\n\nEn un bol grande mezcla la carcasa, los muslos, contramuslos, las alas y las **200 g de alas extra** con **dos tercios** de la cebolla, zanahoria y apio. Añade la **sal, el bicarbonato y el MSG** y mezcla con 2 cucharadas de aceite. Guarda en la nevera la verdura restante para mañana.\n\nExtiende todo en una bandeja en una capa uniforme y ásalo **~1 hora**, removiendo a la mitad, hasta que quede dorado intenso y algo pegado en algunas zonas.\n\nPasa todo a la olla a presión con los **2 L de agua**, los tallos de perejil y un par de cortezas de parmesano si las tienes. Desglasa la bandeja con un chorro de agua caliente, raspando con una espátula de plástico, y añádelo también.\n\nCierra la olla y cocina a presión **2 horas**. Deberás obtener un caldo color caoba y la carne casi deshecha; si la pruebas, tendrá poco sabor.\n\nCuela el caldo con un colador fino a un recipiente con tapa y déjalo en la nevera **toda la noche**.\n\nAl día siguiente, retira con una cuchara la grasa endurecida de la superficie y pasa el caldo a una cazuela grande.\n\nEn un robot de cocina tritura la verdura reservada, las **pechugas** y las **200 g de claras** hasta formar una pasta semilisa, parecida a unas gachas.\n\nEcha la mezcla al caldo, bate para combinar y pon la cazuela a fuego medio. Remueve de vez en cuando para que nada se pegue al fondo.\n\nCuando veas grumos grandes en la superficie, **deja de remover**. Lleva a un burbujeo mínimo, baja a fuego medio-bajo y cocina unos **60 minutos**. A los 15 minutos puedes abrir un pequeño agujero en el centro de la capa solidificada para ver cómo va: el caldo debe aclararse y oscurecerse, sin hervir con fuerza.\n\nForra un colador fino con gasa o paño y pon dentro las **hierbas duras**. Cuela el consomé cucharón a cucharón, rompiendo lo mínimo la capa superior.\n\nPuedes calentarlo y tomarlo enseguida, o enfriarlo en recipientes (aguanta unos días en la nevera y se congela muy bien). Sírvelo con un buen aceite de oliva.","note":"Si no tienes olla a presión, puedes hacerlo en la placa en unas 6 horas. Empieza con algo más de agua y ve rellenando para compensar la evaporación.","updated":1765843200000}
+ {
+  "title": "Caldó de Pollo",
+  "subtitle": "Por Ben Slater (Notes to Recipes)",
+  "tags": [
+   "Rinde ~2 L",
+   "Asado 200 °C",
+   "~1 h",
+   "Olla a presión 2 h",
+   "Reposo toda la noche",
+   "Clarificado ~1 h"
+  ],
+  "servings": 0,
+  "ingredients": "**1** pollo de corral entero\n**200 g** de alas de pollo, partidas\n**2** cebollas grandes con piel, en gajos\n**3** zanahorias grandes, troceadas\n**3** tallos de apio, troceados\n**20 g** de sal\n**10 g** de bicarbonato sódico\n**5 g** de glutamato monosódico (MSG)\nAceite neutro (unas 2 cucharadas)\nTallos de perejil (opcional)\nCortezas de parmesano (opcional)\n**200 g** de claras de huevo\n**10 g** de hierbas duras (romero y tomillo)\n**2 L** de agua",
+  "steps": "Precalienta el horno a **200 °C**. Despieza el pollo en muslos, contramuslos, pechugas y alas. Tapa las **pechugas** y guárdalas en la nevera para el día siguiente.\n\nEn un bol grande mezcla la carcasa, los muslos, contramuslos, las alas y las **200 g de alas extra** con **dos tercios** de la cebolla, zanahoria y apio. Añade la **sal, el bicarbonato y el MSG** y mezcla con 2 cucharadas de aceite. Guarda en la nevera la verdura restante para mañana.\n\nExtiende todo en una bandeja en una capa uniforme y ásalo **~1 hora**, removiendo a la mitad, hasta que quede dorado intenso y algo pegado en algunas zonas.\n\nPasa todo a la olla a presión con los **2 L de agua**, los tallos de perejil y un par de cortezas de parmesano si las tienes. Desglasa la bandeja con un chorro de agua caliente, raspando con una espátula de plástico, y añádelo también.\n\nCierra la olla y cocina a presión **2 horas**. Deberás obtener un caldo color caoba y la carne casi deshecha; si la pruebas, tendrá poco sabor.\n\nCuela el caldo con un colador fino a un recipiente con tapa y déjalo en la nevera **toda la noche**.\n\nAl día siguiente, retira con una cuchara la grasa endurecida de la superficie y pasa el caldo a una cazuela grande.\n\nEn un robot de cocina tritura la verdura reservada, las **pechugas** y las **200 g de claras** hasta formar una pasta semilisa, parecida a unas gachas.\n\nEcha la mezcla al caldo, bate para combinar y pon la cazuela a fuego medio. Remueve de vez en cuando para que nada se pegue al fondo.\n\nCuando veas grumos grandes en la superficie, **deja de remover**. Lleva a un burbujeo mínimo, baja a fuego medio-bajo y cocina unos **60 minutos**. A los 15 minutos puedes abrir un pequeño agujero en el centro de la capa solidificada para ver cómo va: el caldo debe aclararse y oscurecerse, sin hervir con fuerza.\n\nForra un colador fino con gasa o paño y pon dentro las **hierbas duras**. Cuela el consomé cucharón a cucharón, rompiendo lo mínimo la capa superior.\n\nPuedes calentarlo y tomarlo enseguida, o enfriarlo en recipientes (aguanta unos días en la nevera y se congela muy bien). Sírvelo con un buen aceite de oliva.",
+  "note": "Si no tienes olla a presión, puedes hacerlo en la placa en unas 6 horas. Empieza con algo más de agua y ve rellenando para compensar la evaporación.",
+  "updated": 1797427025216,
+  "id": "consome-pollo"
+ },
+ {
+  "id": "bolonesa-500",
+  "title": "Salsa boloñesa a cocción lenta (500 g por carne)",
+  "subtitle": "Por J. Kenji López-Alt (Serious Eats), escalada ×10/9 para olla de hierro fundido de 6,9 L",
+  "tags": [
+   "Horno 150 °C",
+   "Cocción 4 h 55 min",
+   "Rinde ~4,1–4,2 kg",
+   "9–11 raciones"
+  ],
+  "ingredients": "**1,1 L** de caldo de pollo bajo en sal\n**33–50 g** (aprox. 5 sobres) de gelatina neutra en polvo\n**890 g** de tomates enteros pelados en lata (San Marzano)\n**250 g** de hígados de pollo finamente picados\n**67 ml** de aceite de oliva virgen extra\n**500 g** de vaca picada (aguja, ~20 % de grasa)\n**500 g** de cerdo picado (aguja o lomo, ~20 % de grasa)\n**500 g** de cordero picado (hombro, ~20 % de grasa)\n**67 g** de mantequilla sin sal\n**250 g** de panceta en dados pequeños\n**250 g** de cebolla grande finamente picada\n**250 g** de zanahorias finamente picadas\n**250 g** de apio finamente picado\n**4 o 5 dientes** de ajo picados\n**28 g** de salvia fresca picada\n**56 g** de perejil fresco picado (~28 g sofrito + ~28 g final)\n**530 ml** de vino blanco o tinto seco\n**260 ml** de leche entera\n**2 hojas** de laurel\n**260 ml** de nata para montar\n**95 g** de parmesano finamente rallado\n**33 ml** de salsa de pescado (tipo Red Boat)\nSal y pimienta negra recién molida\n**~1 kg** de pasta para servir (pappardelle, tagliatelle o penne)",
+  "steps": "Coloca la rejilla en posición media-baja y precalienta el horno a **150 °C**. Pon el **caldo** en una jarra grande y espolvorea la **gelatina**. Resérvalo. Tritura los **tomates** con batidora de brazo y, aparte, los **hígados** en un recipiente estrecho.\n\nCalienta el **aceite** en la olla (6,9 L) a fuego alto. Añade las tres carnes, salpimenta y cocina deshaciendo los grumos hasta que pierdan el color rosado, unos 10 min (si suelta mucho líquido, hazlo en dos tandas). Retira del fuego e incorpora los **hígados triturados**.\n\nMientras, en una sartén grande a fuego medio-alto cocina la **mantequilla** y la **panceta** unos 8 min, sin que se doren. Añade **cebolla, zanahoria, apio, ajo, salvia** y **la mitad del perejil (~28 g)** y saltea unos 8 min hasta que estén tiernos sin dorarse. Pasa todo a la carne.\n\nVuelve a poner la olla a fuego alto y cocina, removiendo, hasta que se evapore la mayor parte del líquido, unos 10 min más.\n\nAñade el **vino** y cocina hasta que se evapore casi del todo. Agrega el **caldo con gelatina**, los **tomates**, la **leche** y el **laurel**. Salpimenta suavemente.\n\nLleva a hervor suave y pasa la olla al horno, **destapada**. Cocina 3–4 h (puede necesitar algo más con esta cantidad), removiendo y despegando los bordes de vez en cuando, hasta que el líquido casi desaparezca y la salsa quede densa bajo una capa espesa de grasa. Si pasadas 4 h sigue líquida, termina en la placa a hervor vivo, removiendo.\n\nRetira con cuidado la grasa y deja unos **260 ml**. (Alternativa: enfría en la nevera toda la noche, quita la grasa solidificada y reserva esa cantidad para añadirla al recalentar.)\n\nIncorpora la **nata**, el **parmesano**, la **salsa de pescado** y el **perejil restante (~28 g)**. Lleva a ebullición removiendo para emulsionar. Rectifica de sal y pimienta. Se conserva 1 semana en la nevera o se congela.\n\nPara servir: calienta la salsa. Cuece la pasta en agua bien salada hasta que esté al dente y reserva ½ taza (~120 ml) del agua. Devuelve la pasta a la olla con la salsa justa para cubrirla y algo de agua de cocción. Cocina a fuego alto ~30 s hasta que espese y envuelva la pasta. Sirve con parmesano aparte.",
+  "note": "Escalada ×10/9 desde el original (450 g por carne). Los tiempos son los del original; con más volumen la reducción puede tardar 30–45 min más. Manipula la olla llena con manoplas firmes y una bandeja debajo.",
+  "updated": 1765843200000
+ }
 ]</script>
 
 <script>
@@ -225,5 +255,6 @@ $('#pub').onclick=function(){
 window.addEventListener('hashchange',route);
 prune();recs=merged();$('#dirty').hidden=!Object.keys(LOC).length;route();
 </script>
-</body>
-</html>
+
+
+</body></html>
