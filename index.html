@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Recetario</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf8f5;--card:#fff;--text:#2b2623;--muted:#6e655f;--accent:#9e2a2b;--soft:#fdf2f2;--border:#e6dfd7;--check:#2d6a4f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1816;--card:#262220;--text:#efe8e1;--muted:#a99f97;--accent:#e57373;--soft:#33211f;--border:#3a3430;--check:#6fcf97}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;margin:0}
+#app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+aside{background:var(--card);border-right:1px solid var(--border);padding:16px;position:sticky;top:0;height:100vh;overflow:auto}
+main{padding:20px 18px 64px;max-width:860px;width:100%}
+h1{font-size:1.3rem;margin:0 0 10px;color:var(--accent)}
+h2{color:var(--accent);font-size:1.15rem;border-bottom:1px solid var(--border);padding-bottom:6px;margin:0 0 10px}
+h3{font-size:.95rem;color:var(--accent);margin:14px 0 2px}
+input[type=text],input[type=password],textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)}
+textarea{min-height:120px}
+label.l{display:block;font-size:.85rem;color:var(--muted);margin:12px 0 4px}
+button{font:inherit;font-size:.88rem;background:transparent;border:1px solid var(--border);color:var(--text);padding:7px 12px;border-radius:8px;cursor:pointer}
+button.p{background:var(--accent);border-color:var(--accent);color:#fff}
+button.d{color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.item{display:block;padding:10px;border-radius:8px;text-decoration:none;color:var(--text);margin-top:4px;border:1px solid transparent}
+.item:hover,.item.on{background:var(--soft);border-color:var(--border)}
+.item small{display:block;color:var(--muted);font-size:.78rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}
+.tags span{display:inline-block;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:2px 11px;margin:3px 4px 0 0;font-size:.82rem;color:var(--muted)}
+.sub{color:var(--muted);margin:2px 0 6px}
+.cl{list-style:none;padding:0;margin:0}
+.cl li{border-bottom:1px dashed var(--border);padding:8px 2px}
+.cl li:last-child{border-bottom:none}
+.cl label{display:flex;gap:12px;cursor:pointer;align-items:flex-start}
+.cl input{width:22px;height:22px;margin-top:2px;flex-shrink:0;accent-color:var(--check)}
+.cl input:checked+span{text-decoration:line-through;color:var(--muted);opacity:.75}
+.st{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.st:last-child{border-bottom:none}
+.st input{width:24px;height:24px;margin-top:2px;flex-shrink:0;accent-color:var(--accent)}
+.st .t{font-weight:700;color:var(--accent);display:block}
+.st.done .b{opacity:.55}
+.note{background:var(--soft);border-left:4px solid var(--accent);padding:12px 14px;border-radius:0 8px 8px 0;font-size:.92rem}
+.warn{background:var(--soft);border:1px solid var(--accent);border-radius:8px;padding:8px 10px;font-size:.82rem;margin-top:10px}
+.back{display:none;margin-bottom:12px;color:var(--accent);text-decoration:none}
+.empty,.welcome{color:var(--muted)}
+#msg{color:var(--accent);font-size:.9rem;min-height:1.3em}
+@media (max-width:800px){#app{grid-template-columns:1fr}aside{position:static;height:auto;border-right:none}.back{display:inline-block}#app.showing aside{display:none}#app:not(.showing) main{display:none}}
+@media print{aside,.row,.back{display:none}#app{display:block}}
+details{margin-top:12px;font-size:.85rem}summary{cursor:pointer;color:var(--accent)}
+</style>
+</head>
+<body>
+<div id="app">
+<aside>
+<h1>🍳 Recetario</h1>
+<input type="text" id="q" placeholder="Buscar receta o etiqueta…">
+<div id="list"></div>
+<div class="row"><button class="p" id="new">+ Nueva</button><button id="imp">Importar</button><button id="exp">Descargar recetario</button></div>
+<input type="file" id="file" accept=".json,.html,application/json,text/html" hidden>
+<div id="smsg" class="empty"></div>
+<div id="dirty" class="warn" hidden>Tienes cambios guardados solo en este dispositivo. Pulsa «Publicar en GitHub» para verlos en todos los dispositivos.</div>
+<div class="row"><button id="pub">Publicar en GitHub</button></div>
+<details id="gh"><summary>Ajustes de GitHub</summary>
+<label class="l">Usuario</label><input type="text" id="g-o" autocomplete="off">
+<label class="l">Repositorio</label><input type="text" id="g-r" autocomplete="off">
+<label class="l">Ruta del archivo</label><input type="text" id="g-p" autocomplete="off">
+<label class="l">Token (solo permiso «Contents: lectura y escritura» en este repositorio)</label><input type="password" id="g-t" autocomplete="off">
+<div class="row"><button id="g-s">Guardar ajustes</button></div>
+</details>
+</aside>
+<main id="main"></main>
+</div>
+
+<script id="data" type="application/json">[
+{"id":"bolonesa-500","title":"Salsa boloñesa a cocción lenta (500 g por carne)","subtitle":"Por J. Kenji López-Alt (Serious Eats), escalada ×10/9 para olla de hierro fundido de 6,9 L","tags":["Horno 150 °C","Cocción 4 h 55 min","Rinde ~4,1–4,2 kg","9–11 raciones"],"ingredients":"**1,1 L** de caldo de pollo bajo en sal\n**33–50 g** (aprox. 5 sobres) de gelatina neutra en polvo\n**890 g** de tomates enteros pelados en lata (San Marzano)\n**250 g** de hígados de pollo finamente picados\n**67 ml** de aceite de oliva virgen extra\n**500 g** de vaca picada (aguja, ~20 % de grasa)\n**500 g** de cerdo picado (aguja o lomo, ~20 % de grasa)\n**500 g** de cordero picado (hombro, ~20 % de grasa)\n**67 g** de mantequilla sin sal\n**250 g** de panceta en dados pequeños\n**250 g** de cebolla grande finamente picada\n**250 g** de zanahorias finamente picadas\n**250 g** de apio finamente picado\n**4 o 5 dientes** de ajo picados\n**28 g** de salvia fresca picada\n**56 g** de perejil fresco picado (~28 g sofrito + ~28 g final)\n**530 ml** de vino blanco o tinto seco\n**260 ml** de leche entera\n**2 hojas** de laurel\n**260 ml** de nata para montar\n**95 g** de parmesano finamente rallado\n**33 ml** de salsa de pescado (tipo Red Boat)\nSal y pimienta negra recién molida\n**~1 kg** de pasta para servir (pappardelle, tagliatelle o penne)","steps":"Coloca la rejilla en posición media-baja y precalienta el horno a **150 °C**. Pon el **caldo** en una jarra grande y espolvorea la **gelatina**. Resérvalo. Tritura los **tomates** con batidora de brazo y, aparte, los **hígados** en un recipiente estrecho.\n\nCalienta el **aceite** en la olla (6,9 L) a fuego alto. Añade las tres carnes, salpimenta y cocina deshaciendo los grumos hasta que pierdan el color rosado, unos 10 min (si suelta mucho líquido, hazlo en dos tandas). Retira del fuego e incorpora los **hígados triturados**.\n\nMientras, en una sartén grande a fuego medio-alto cocina la **mantequilla** y la **panceta** unos 8 min, sin que se doren. Añade **cebolla, zanahoria, apio, ajo, salvia** y **la mitad del perejil (~28 g)** y saltea unos 8 min hasta que estén tiernos sin dorarse. Pasa todo a la carne.\n\nVuelve a poner la olla a fuego alto y cocina, removiendo, hasta que se evapore la mayor parte del líquido, unos 10 min más.\n\nAñade el **vino** y cocina hasta que se evapore casi del todo. Agrega el **caldo con gelatina**, los **tomates**, la **leche** y el **laurel**. Salpimenta suavemente.\n\nLleva a hervor suave y pasa la olla al horno, **destapada**. Cocina 3–4 h (puede necesitar algo más con esta cantidad), removiendo y despegando los bordes de vez en cuando, hasta que el líquido casi desaparezca y la salsa quede densa bajo una capa espesa de grasa. Si pasadas 4 h sigue líquida, termina en la placa a hervor vivo, removiendo.\n\nRetira con cuidado la grasa y deja unos **260 ml**. (Alternativa: enfría en la nevera toda la noche, quita la grasa solidificada y reserva esa cantidad para añadirla al recalentar.)\n\nIncorpora la **nata**, el **parmesano**, la **salsa de pescado** y el **perejil restante (~28 g)**. Lleva a ebullición removiendo para emulsionar. Rectifica de sal y pimienta. Se conserva 1 semana en la nevera o se congela.\n\nPara servir: calienta la salsa. Cuece la pasta en agua bien salada hasta que esté al dente y reserva ½ taza (~120 ml) del agua. Devuelve la pasta a la olla con la salsa justa para cubrirla y algo de agua de cocción. Cocina a fuego alto ~30 s hasta que espese y envuelva la pasta. Sirve con parmesano aparte.","note":"Escalada ×10/9 desde el original (450 g por carne). Los tiempos son los del original; con más volumen la reducción puede tardar 30–45 min más. Manipula la olla llena con manoplas firmes y una bandeja debajo.","updated":1765843200000},
+{"id":"consome-pollo","title":"Consomé de pollo asado","subtitle":"Por Ben Slater (Notes to Recipes)","tags":["Rinde ~2 L","Asado 200 °C, ~1 h","Olla a presión 2 h","Reposo toda la noche","Clarificado ~1 h"],"ingredients":"**1** pollo de corral entero\n**200 g** de alas de pollo, partidas\n**2** cebollas grandes con piel, en gajos\n**3** zanahorias grandes, troceadas\n**3** tallos de apio, troceados\n**20 g** de sal\n**10 g** de bicarbonato sódico\n**5 g** de glutamato monosódico (MSG)\nAceite neutro (unas 2 cucharadas)\nTallos de perejil (opcional)\nCortezas de parmesano (opcional)\n**200 g** de claras de huevo\n**10 g** de hierbas duras (romero y tomillo)\n**2 L** de agua","steps":"Precalienta el horno a **200 °C**. Despieza el pollo en muslos, contramuslos, pechugas y alas. Tapa las **pechugas** y guárdalas en la nevera para el día siguiente.\n\nEn un bol grande mezcla la carcasa, los muslos, contramuslos, las alas y las **200 g de alas extra** con **dos tercios** de la cebolla, zanahoria y apio. Añade la **sal, el bicarbonato y el MSG** y mezcla con 2 cucharadas de aceite. Guarda en la nevera la verdura restante para mañana.\n\nExtiende todo en una bandeja en una capa uniforme y ásalo **~1 hora**, removiendo a la mitad, hasta que quede dorado intenso y algo pegado en algunas zonas.\n\nPasa todo a la olla a presión con los **2 L de agua**, los tallos de perejil y un par de cortezas de parmesano si las tienes. Desglasa la bandeja con un chorro de agua caliente, raspando con una espátula de plástico, y añádelo también.\n\nCierra la olla y cocina a presión **2 horas**. Deberás obtener un caldo color caoba y la carne casi deshecha; si la pruebas, tendrá poco sabor.\n\nCuela el caldo con un colador fino a un recipiente con tapa y déjalo en la nevera **toda la noche**.\n\nAl día siguiente, retira con una cuchara la grasa endurecida de la superficie y pasa el caldo a una cazuela grande.\n\nEn un robot de cocina tritura la verdura reservada, las **pechugas** y las **200 g de claras** hasta formar una pasta semilisa, parecida a unas gachas.\n\nEcha la mezcla al caldo, bate para combinar y pon la cazuela a fuego medio. Remueve de vez en cuando para que nada se pegue al fondo.\n\nCuando veas grumos grandes en la superficie, **deja de remover**. Lleva a un burbujeo mínimo, baja a fuego medio-bajo y cocina unos **60 minutos**. A los 15 minutos puedes abrir un pequeño agujero en el centro de la capa solidificada para ver cómo va: el caldo debe aclararse y oscurecerse, sin hervir con fuerza.\n\nForra un colador fino con gasa o paño y pon dentro las **hierbas duras**. Cuela el consomé cucharón a cucharón, rompiendo lo mínimo la capa superior.\n\nPuedes calentarlo y tomarlo enseguida, o enfriarlo en recipientes (aguanta unos días en la nevera y se congela muy bien). Sírvelo con un buen aceite de oliva.","note":"Si no tienes olla a presión, puedes hacerlo en la placa en unas 6 horas. Empieza con algo más de agua y ve rellenando para compensar la evaporación.","updated":1765843200000}
+]</script>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+var EMB=JSON.parse($('#data').textContent),LOC={},recs=[],cur=null,mode='view';
+try{LOC=JSON.parse(localStorage.getItem('recetario_local')||'{}')}catch(e){}
+function sv(){try{localStorage.setItem('recetario_local',JSON.stringify(LOC))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+function slug(t){var s=String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);return s||'receta'}
+function groups(t){var g=[{n:'',i:[]}];String(t||'').split('\n').forEach(function(l){l=l.trim();if(!l)return;if(l[0]=='#')g.push({n:l.replace(/^#+\s*/,''),i:[]});else g[g.length-1].i.push(l)});return g.filter(function(x){return x.i.length})}
+function steps(t){return String(t||'').split(/\n\s*\n/).map(function(s){return s.trim()}).filter(Boolean)}
+function say(m,id){($(id||'#msg')||{}).textContent=m}
+
+function merged(){
+  var m={};EMB.forEach(function(e){m[e.id]=e});
+  Object.keys(LOC).forEach(function(id){var l=LOC[id],e=m[id],ts=l.del||l.updated||0;
+    if(!e||ts>(e.updated||0)){if(l.del)delete m[id];else{var o=Object.assign({},l);o.id=id;m[id]=o}}});
+  return Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return a.title.localeCompare(b.title,'es')});
+}
+function prune(){var ch=false;Object.keys(LOC).forEach(function(id){var l=LOC[id],e=EMB.filter(function(x){return x.id==id})[0];
+  if((!e&&l.del)||(e&&(l.del||l.updated||0)<=(e.updated||0))){delete LOC[id];ch=true}});if(ch)sv()}
+function refresh(){recs=merged();$('#dirty').hidden=!Object.keys(LOC).length;renderAll()}
+
+function renderList(){
+  var q=$('#q').value.toLowerCase();
+  var h=recs.filter(function(r){return (r.title+' '+(r.tags||[]).join(' ')).toLowerCase().indexOf(q)>-1}).map(function(r){
+    return '<a class="item'+(r.id==cur?' on':'')+'" href="#'+r.id+'"><b>'+esc(r.title)+'</b><small>'+esc((r.tags||[]).join(' · '))+'</small></a>'}).join('');
+  $('#list').innerHTML=h||'<p class="empty">No hay recetas que mostrar.</p>';
+}
+function renderMain(){
+  var r=recs.filter(function(x){return x.id==cur})[0],M=$('#main');
+  $('#app').classList.toggle('showing',!!cur||mode=='new');
+  if(mode=='new'||(mode=='edit'&&r))return form(mode=='edit'?r:{});
+  if(!r){M.innerHTML='<div class="welcome"><h2>Bienvenido</h2><p>Elige una receta de la lista o crea una nueva.</p></div>';return}
+  var n=0,h='<a class="back" href="#">← Recetas</a><h1>'+esc(r.title)+'</h1>';
+  if(r.subtitle)h+='<p class="sub">'+esc(r.subtitle)+'</p>';
+  h+='<div class="tags">'+(r.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>';
+  h+='<div class="row"><button data-a="reset">Desmarcar todo</button><button data-a="edit">Editar / sustituir</button><button class="d" data-a="del">Eliminar</button></div>';
+  h+='<section class="card"><h2>Ingredientes</h2>';
+  groups(r.ingredients).forEach(function(g){
+    if(g.n)h+='<h3>'+esc(g.n)+'</h3>';
+    h+='<ul class="cl">'+g.i.map(function(t){return '<li><label><input type="checkbox" data-k="i'+(n++)+'"><span>'+md(t)+'</span></label></li>'}).join('')+'</ul>'});
+  h+='</section><section class="card"><h2>Elaboración</h2>';
+  steps(r.steps).forEach(function(t,i){h+='<div class="st"><input type="checkbox" data-k="s'+i+'"><div class="b"><span class="t">Paso '+(i+1)+'</span>'+md(t).replace(/\n/g,'<br>')+'</div></div>'});
+  h+='</section>';
+  if(r.note)h+='<div class="note">'+md(r.note)+'</div>';
+  M.innerHTML=h;
+  M.querySelectorAll('input[type=checkbox]').forEach(function(c){
+    c.checked=ls('rc_'+r.id+'_'+c.dataset.k)=='1';mark(c);
+    c.onchange=function(){ls('rc_'+r.id+'_'+c.dataset.k,c.checked?'1':null);mark(c)}});
+}
+function mark(c){if(c.closest('.st'))c.closest('.st').classList.toggle('done',c.checked)}
+function form(r){
+  $('#main').innerHTML='<a class="back" href="#'+(r.id||'')+'">← Cancelar</a><h1>'+(r.id?'Editar receta':'Nueva receta')+'</h1><section class="card">'+
+  '<label class="l">Título</label><input type="text" id="f-title" value="'+esc(r.title||'')+'">'+
+  '<label class="l">Subtítulo / autor</label><input type="text" id="f-sub" value="'+esc(r.subtitle||'')+'">'+
+  '<label class="l">Etiquetas (separadas por comas; ej. Rinde 2 L, Horno 150 °C)</label><input type="text" id="f-tags" value="'+esc((r.tags||[]).join(', '))+'">'+
+  '<label class="l">Ingredientes (uno por línea; una línea que empiece por # crea un grupo; **negrita** para cantidades)</label><textarea id="f-ing">'+esc(r.ingredients||'')+'</textarea>'+
+  '<label class="l">Pasos (separa cada paso con una línea en blanco)</label><textarea id="f-steps" style="min-height:220px">'+esc(r.steps||'')+'</textarea>'+
+  '<label class="l">Nota (opcional)</label><textarea id="f-note" style="min-height:70px">'+esc(r.note||'')+'</textarea>'+
+  '<div id="msg"></div><div class="row"><button class="p" data-a="save">Guardar</button></div></section>';
+}
+function save(){
+  var v=function(n){return $('#f-'+n).value},t=v('title').trim();
+  if(!t)return say('Pon un título.');
+  var id=mode=='edit'?cur:slug(t);
+  if(mode!='edit'&&recs.some(function(x){return x.id==id}))id+='-'+Date.now().toString(36).slice(-3);
+  LOC[id]={title:t,subtitle:v('sub').trim(),tags:v('tags').split(',').map(function(s){return s.trim()}).filter(Boolean),ingredients:v('ing'),steps:v('steps'),note:v('note').trim(),updated:Date.now()};
+  sv();cur=id;mode='view';location.hash=id;refresh();
+}
+function route(){cur=location.hash.slice(1)||null;mode='view';renderAll();window.scrollTo(0,0)}
+function renderAll(){renderList();renderMain()}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
+  if(a=='save')save();
+  if(a=='edit'){mode='edit';renderAll()}
+  if(a=='reset'){$('#main').querySelectorAll('input[type=checkbox]').forEach(function(c){c.checked=false;ls('rc_'+cur+'_'+c.dataset.k,null);mark(c)})}
+  if(a=='del'){if(b.dataset.s){var id=cur;LOC[id]={del:Date.now()};sv();location.hash='';refresh()}else{b.dataset.s=1;b.textContent='¿Seguro? Pulsa otra vez'}}
+});
+$('#q').oninput=renderList;
+$('#new').onclick=function(){mode='new';cur=null;location.hash='';renderAll()};
+$('#imp').onclick=function(){$('#file').click()};
+$('#file').onchange=function(){
+  var f=this.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){try{var t=rd.result,a;
+    if(/<script[^>]*id=["']data["']/.test(t)){a=JSON.parse(new DOMParser().parseFromString(t,'text/html').getElementById('data').textContent)}else a=JSON.parse(t);
+    if(!Array.isArray(a))a=[a];var n=0;
+    a.forEach(function(o){if(!o||!o.title)return;LOC[slug(o.id||o.title)]={title:String(o.title),subtitle:o.subtitle||'',tags:o.tags||[],ingredients:o.ingredients||'',steps:o.steps||'',note:o.note||'',updated:Date.now()};n++});
+    sv();refresh();say(n+' receta(s) importada(s).','#smsg')
+  }catch(x){say('El archivo no es válido.','#smsg')}};
+  rd.readAsText(f);this.value=''};
+function build(){
+  var c=document.documentElement.cloneNode(true);
+  c.querySelectorAll('input').forEach(function(i){i.removeAttribute('value')});c.querySelector('#gh').removeAttribute('open');
+  c.querySelector('#data').textContent=JSON.stringify(recs,null,1).replace(/</g,'\\u003c');
+  c.querySelector('#list').innerHTML='';c.querySelector('#main').innerHTML='';
+  c.querySelector('#app').className='';c.querySelector('#dirty').hidden=true;c.querySelector('#smsg').textContent='';
+  return '<!DOCTYPE html>\n'+c.outerHTML}
+$('#exp').onclick=function(){
+  var blob=new Blob([build()],{type:'text/html'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='index.html';document.body.appendChild(a);a.click();a.remove();
+  say('Descargado como index.html. Sustituye tu archivo por este.','#smsg')};
+var G={o:'',r:'',p:'index.html',t:''};
+try{G=Object.assign(G,JSON.parse(localStorage.getItem('recetario_gh')||'{}'))}catch(e){}
+if(!G.o&&/\.github\.io$/.test(location.hostname)){G.o=location.hostname.split('.')[0];var sg=location.pathname.split('/')[1];G.r=(sg&&sg!='index.html')?sg:location.hostname}
+$('#g-o').value=G.o;$('#g-r').value=G.r;$('#g-p').value=G.p;$('#g-t').value=G.t;
+$('#g-s').onclick=function(){G={o:$('#g-o').value.trim(),r:$('#g-r').value.trim(),p:$('#g-p').value.trim()||'index.html',t:$('#g-t').value.trim()};
+  try{localStorage.setItem('recetario_gh',JSON.stringify(G))}catch(e){}say('Ajustes guardados.','#smsg')};
+function api(m,b){
+  var u='https://api.github.com/repos/'+G.o+'/'+G.r+'/contents/'+G.p.split('/').map(encodeURIComponent).join('/');
+  return fetch(u,{method:m,headers:{Authorization:'Bearer '+G.t,Accept:'application/vnd.github+json'},body:b?JSON.stringify(b):undefined}).then(function(r){
+    return r.json().then(function(j){if(!r.ok){var e=new Error(j.message||r.status);e.status=r.status;throw e}return j})})}
+$('#pub').onclick=function(){
+  if(!G.o||!G.r||!G.t){$('#gh').open=true;return say('Rellena usuario, repositorio y token en los ajustes de GitHub.','#smsg')}
+  say('Publicando…','#smsg');
+  var html=build();
+  api('GET').then(function(j){return j.sha},function(e){if(e.status==404)return undefined;throw e}).then(function(sha){
+    var b={message:'Actualizar recetario',content:btoa(unescape(encodeURIComponent(html)))};if(sha)b.sha=sha;return api('PUT',b)
+  }).then(function(){say('Publicado. GitHub Pages tardará ~1 minuto en mostrarlo en los demás dispositivos.','#smsg')},
+    function(e){say('No se pudo publicar: '+e.message,'#smsg')})};
+window.addEventListener('hashchange',route);
+prune();recs=merged();$('#dirty').hidden=!Object.keys(LOC).length;route();
+</script>
+</body>
+</html>
