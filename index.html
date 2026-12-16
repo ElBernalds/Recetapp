@@ -48,6 +48,7 @@ button.d{color:var(--accent)}
 @media (max-width:800px){#app{grid-template-columns:1fr}aside{position:static;height:auto;border-right:none}.back{display:inline-block}#app.showing aside{display:none}#app:not(.showing) main{display:none}}
 @media print{aside,.row,.back{display:none}#app{display:block}}
 details{margin-top:12px;font-size:.85rem}summary{cursor:pointer;color:var(--accent)}
+.scal{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 2px;font-size:.9rem}.scal input{width:70px;text-align:center;font:inherit;padding:6px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)}.sc{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -84,6 +85,24 @@ try{LOC=JSON.parse(localStorage.getItem('recetario_local')||'{}')}catch(e){}
 function sv(){try{localStorage.setItem('recetario_local',JSON.stringify(LOC))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}
+var UN=/(°|º)\s*c|\bmin|\bh\b|hora|\bcm\b|\bmm\b|segundo/i,NR=/\d+(?:[.,]\d+)?/g;
+function tgt(r){return parseFloat(ls('rc_'+r.id+'_n'))||r.servings||1}
+function fac(r){return r.servings?tgt(r)/r.servings:tgt(r)}
+function rd(x,u,c){var l=u.toLowerCase(),r;
+  if(l=='g'||l=='ml')r=x<10?Math.round(x*2)/2:x<100?Math.round(x):x<1000?Math.round(x/5)*5:Math.round(x);
+  else if(l=='kg'||l=='l')r=Math.round(x*100)/100;
+  else if(c)r=Math.max(1,Math.round(x));
+  else r=x<10?Math.round(x*2)/2:Math.round(x);
+  return String(r||.5).replace('.',',')}
+function scl(seg,f,strict){
+  if(f==1||UN.test(seg))return seg;
+  var um=seg.match(/\b(kg|g|ml|cl|dl|l)\b/i),cu=/\bcucharad|\btaza|\bsobre/i.test(seg);
+  var v=seg.match(NR);if(!v)return seg;
+  var u=um?um[1]:'',l=u.toLowerCase(),n=v.map(function(x){return parseFloat(x.replace(',','.'))*f}),mx=Math.max.apply(null,n),k=1,nu=u;
+  if(l=='g'&&mx>=1000){k=.001;nu='kg'}else if(l=='ml'&&mx>=1000){k=.001;nu='L'}else if(l=='kg'&&mx<1){k=1000;nu='g'}else if(l=='l'&&mx<1){k=1000;nu='ml'}
+  var i=0,out=seg.replace(NR,function(){return rd(n[i++]*k,nu,!um&&!cu)});
+  return nu!=u?out.replace(new RegExp('\\b'+u+'\\b'),nu):out}
+function mds(s,f,strict){return esc(s).replace(/\*\*(.+?)\*\*/g,function(_,g){var x=scl(g,f,strict);return '<strong'+(x!=g?' class="sc"':'')+'>'+x+'</strong>'})}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
 function slug(t){var s=String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);return s||'receta'}
 function groups(t){var g=[{n:'',i:[]}];String(t||'').split('\n').forEach(function(l){l=l.trim();if(!l)return;if(l[0]=='#')g.push({n:l.replace(/^#+\s*/,''),i:[]});else g[g.length-1].i.push(l)});return g.filter(function(x){return x.i.length})}
@@ -111,16 +130,17 @@ function renderMain(){
   $('#app').classList.toggle('showing',!!cur||mode=='new');
   if(mode=='new'||(mode=='edit'&&r))return form(mode=='edit'?r:{});
   if(!r){M.innerHTML='<div class="welcome"><h2>Bienvenido</h2><p>Elige una receta de la lista o crea una nueva.</p></div>';return}
-  var n=0,h='<a class="back" href="#">← Recetas</a><h1>'+esc(r.title)+'</h1>';
+  var n=0,f=fac(r),h='<a class="back" href="#">← Recetas</a><h1>'+esc(r.title)+'</h1>';
   if(r.subtitle)h+='<p class="sub">'+esc(r.subtitle)+'</p>';
   h+='<div class="tags">'+(r.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>';
+  h+='<div class="scal"><b>'+(r.servings?'Raciones':'Multiplicar ×')+'</b><button data-a="m">−</button><input type="number" id="sc" min="0.5" step="'+(r.servings?'1':'0.5')+'" value="'+tgt(r)+'"><button data-a="p">+</button>'+(r.servings?'<small>(receta para '+r.servings+')</small>':'')+(f!=1?'<button data-a="r1">Restablecer</button>':'')+'</div><small class="empty">Se ajustan las cantidades; los tiempos y las temperaturas no cambian.</small>';
   h+='<div class="row"><button data-a="reset">Desmarcar todo</button><button data-a="edit">Editar / sustituir</button><button class="d" data-a="del">Eliminar</button></div>';
   h+='<section class="card"><h2>Ingredientes</h2>';
   groups(r.ingredients).forEach(function(g){
     if(g.n)h+='<h3>'+esc(g.n)+'</h3>';
-    h+='<ul class="cl">'+g.i.map(function(t){return '<li><label><input type="checkbox" data-k="i'+(n++)+'"><span>'+md(t)+'</span></label></li>'}).join('')+'</ul>'});
+    h+='<ul class="cl">'+g.i.map(function(t){return '<li><label><input type="checkbox" data-k="i'+(n++)+'"><span>'+mds(t,f,false)+'</span></label></li>'}).join('')+'</ul>'});
   h+='</section><section class="card"><h2>Elaboración</h2>';
-  steps(r.steps).forEach(function(t,i){h+='<div class="st"><input type="checkbox" data-k="s'+i+'"><div class="b"><span class="t">Paso '+(i+1)+'</span>'+md(t).replace(/\n/g,'<br>')+'</div></div>'});
+  steps(r.steps).forEach(function(t,i){h+='<div class="st"><input type="checkbox" data-k="s'+i+'"><div class="b"><span class="t">Paso '+(i+1)+'</span>'+mds(t,f,true).replace(/\n/g,'<br>')+'</div></div>'});
   h+='</section>';
   if(r.note)h+='<div class="note">'+md(r.note)+'</div>';
   M.innerHTML=h;
@@ -134,6 +154,7 @@ function form(r){
   '<label class="l">Título</label><input type="text" id="f-title" value="'+esc(r.title||'')+'">'+
   '<label class="l">Subtítulo / autor</label><input type="text" id="f-sub" value="'+esc(r.subtitle||'')+'">'+
   '<label class="l">Etiquetas (separadas por comas; ej. Rinde 2 L, Horno 150 °C)</label><input type="text" id="f-tags" value="'+esc((r.tags||[]).join(', '))+'">'+
+  '<label class="l">Raciones de la receta (opcional; activa el selector de comensales)</label><input type="text" id="f-serv" value="'+esc(r.servings||'')+'">'+
   '<label class="l">Ingredientes (uno por línea; una línea que empiece por # crea un grupo; **negrita** para cantidades)</label><textarea id="f-ing">'+esc(r.ingredients||'')+'</textarea>'+
   '<label class="l">Pasos (separa cada paso con una línea en blanco)</label><textarea id="f-steps" style="min-height:220px">'+esc(r.steps||'')+'</textarea>'+
   '<label class="l">Nota (opcional)</label><textarea id="f-note" style="min-height:70px">'+esc(r.note||'')+'</textarea>'+
@@ -144,7 +165,7 @@ function save(){
   if(!t)return say('Pon un título.');
   var id=mode=='edit'?cur:slug(t);
   if(mode!='edit'&&recs.some(function(x){return x.id==id}))id+='-'+Date.now().toString(36).slice(-3);
-  LOC[id]={title:t,subtitle:v('sub').trim(),tags:v('tags').split(',').map(function(s){return s.trim()}).filter(Boolean),ingredients:v('ing'),steps:v('steps'),note:v('note').trim(),updated:Date.now()};
+  LOC[id]={title:t,subtitle:v('sub').trim(),tags:v('tags').split(',').map(function(s){return s.trim()}).filter(Boolean),servings:parseFloat(v('serv').replace(',','.'))||0,ingredients:v('ing'),steps:v('steps'),note:v('note').trim(),updated:Date.now()};
   sv();cur=id;mode='view';location.hash=id;refresh();
 }
 function route(){cur=location.hash.slice(1)||null;mode='view';renderAll();window.scrollTo(0,0)}
@@ -152,11 +173,14 @@ function renderAll(){renderList();renderMain()}
 
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
+  if(a=='m'||a=='p'||a=='r1'){var rr=recs.filter(function(x){return x.id==cur})[0],st=.5;if(rr.servings)st=1;
+    var t=a=='r1'?null:Math.max(.5,tgt(rr)+(a=='p'?st:-st));ls('rc_'+cur+'_n',t==null?null:String(t));renderMain();return}
   if(a=='save')save();
   if(a=='edit'){mode='edit';renderAll()}
   if(a=='reset'){$('#main').querySelectorAll('input[type=checkbox]').forEach(function(c){c.checked=false;ls('rc_'+cur+'_'+c.dataset.k,null);mark(c)})}
   if(a=='del'){if(b.dataset.s){var id=cur;LOC[id]={del:Date.now()};sv();location.hash='';refresh()}else{b.dataset.s=1;b.textContent='¿Seguro? Pulsa otra vez'}}
 });
+document.addEventListener('change',function(e){if(e.target.id!='sc')return;var v=parseFloat(e.target.value);ls('rc_'+cur+'_n',v>0?String(v):null);renderMain()});
 $('#q').oninput=renderList;
 $('#new').onclick=function(){mode='new';cur=null;location.hash='';renderAll()};
 $('#imp').onclick=function(){$('#file').click()};
@@ -165,7 +189,7 @@ $('#file').onchange=function(){
   rd.onload=function(){try{var t=rd.result,a;
     if(/<script[^>]*id=["']data["']/.test(t)){a=JSON.parse(new DOMParser().parseFromString(t,'text/html').getElementById('data').textContent)}else a=JSON.parse(t);
     if(!Array.isArray(a))a=[a];var n=0;
-    a.forEach(function(o){if(!o||!o.title)return;LOC[slug(o.id||o.title)]={title:String(o.title),subtitle:o.subtitle||'',tags:o.tags||[],ingredients:o.ingredients||'',steps:o.steps||'',note:o.note||'',updated:Date.now()};n++});
+    a.forEach(function(o){if(!o||!o.title)return;LOC[slug(o.id||o.title)]={title:String(o.title),subtitle:o.subtitle||'',tags:o.tags||[],servings:+o.servings||0,ingredients:o.ingredients||'',steps:o.steps||'',note:o.note||'',updated:Date.now()};n++});
     sv();refresh();say(n+' receta(s) importada(s).','#smsg')
   }catch(x){say('El archivo no es válido.','#smsg')}};
   rd.readAsText(f);this.value=''};
