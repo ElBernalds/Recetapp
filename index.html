@@ -66,7 +66,7 @@ details{margin-top:12px;font-size:.85rem}summary{cursor:pointer;color:var(--acce
 <details id="gh"><summary>Ajustes de GitHub</summary>
 <label class="l">Usuario</label><input type="text" id="g-o" autocomplete="off">
 <label class="l">Repositorio</label><input type="text" id="g-r" autocomplete="off">
-<label class="l">Ruta del archivo</label><input type="text" id="g-p" autocomplete="off">
+<label class="l">Ruta del archivo de recetas</label><input type="text" id="g-p" autocomplete="off">
 <label class="l">Token (solo permiso «Contents: lectura y escritura» en este repositorio)</label><input type="password" id="g-t" autocomplete="off">
 <div class="row"><button id="g-s">Guardar ajustes</button></div>
 </details>
@@ -231,22 +231,17 @@ $('#file').onchange=function(){
     sv();refresh();say(n+' receta(s) importada(s).','#smsg')
   }catch(x){say('El archivo no es válido.','#smsg')}};
   rd.readAsText(f);this.value=''};
-function build(){
-  var c=document.documentElement.cloneNode(true);
-  c.querySelectorAll('input').forEach(function(i){i.removeAttribute('value')});c.querySelector('#gh').removeAttribute('open');
-  c.querySelector('#data').textContent=JSON.stringify(recs.concat([{id:'_cats',cats:CATS,updated:CU||Date.now()}]),null,1).replace(/</g,'\\u003c');
-  c.querySelector('#list').innerHTML='';c.querySelector('#main').innerHTML='';
-  c.querySelector('#app').className='';c.querySelector('#dirty').hidden=true;c.querySelector('#smsg').textContent='';
-  return '<!DOCTYPE html>\n'+c.outerHTML}
+function build(){return JSON.stringify(recs.concat([{id:'_cats',cats:CATS,updated:CU||Date.now()}]),null,1)}
 $('#exp').onclick=function(){
-  var blob=new Blob([build()],{type:'text/html'}),a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download='index.html';document.body.appendChild(a);a.click();a.remove();
-  say('Descargado como index.html. Sustituye tu archivo por este.','#smsg')};
-var G={o:'',r:'',p:'index.html',t:''};
+  var blob=new Blob([build()],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='recetas.json';document.body.appendChild(a);a.click();a.remove();
+  say('Descargado como recetas.json. Súbelo a tu repositorio en lugar del anterior.','#smsg')};
+var G={o:'',r:'',p:'recetas.json',t:''};
 try{G=Object.assign(G,JSON.parse(localStorage.getItem('recetario_gh')||'{}'))}catch(e){}
 if(!G.o&&/\.github\.io$/.test(location.hostname)){G.o=location.hostname.split('.')[0];var sg=location.pathname.split('/')[1];G.r=(sg&&sg!='index.html')?sg:location.hostname}
+if(!/\.json$/i.test(G.p))G.p=G.p.replace(/[^\/]*$/,'')+'recetas.json';
 $('#g-o').value=G.o;$('#g-r').value=G.r;$('#g-p').value=G.p;$('#g-t').value=G.t;
-$('#g-s').onclick=function(){G={o:$('#g-o').value.trim(),r:$('#g-r').value.trim(),p:$('#g-p').value.trim()||'index.html',t:$('#g-t').value.trim()};
+$('#g-s').onclick=function(){G={o:$('#g-o').value.trim(),r:$('#g-r').value.trim(),p:$('#g-p').value.trim()||'recetas.json',t:$('#g-t').value.trim()};
   try{localStorage.setItem('recetario_gh',JSON.stringify(G))}catch(e){}say('Ajustes guardados.','#smsg')};
 function api(m,b){
   var u='https://api.github.com/repos/'+G.o+'/'+G.r+'/contents/'+G.p.split('/').map(encodeURIComponent).join('/');
@@ -261,7 +256,10 @@ $('#pub').onclick=function(){
   }).then(function(){say('Publicado. GitHub Pages tardará ~1 minuto en mostrarlo en los demás dispositivos.','#smsg')},
     function(e){say('No se pudo publicar: '+e.message,'#smsg')})};
 window.addEventListener('hashchange',route);
-prune();recs=merged();$('#dirty').hidden=!Object.keys(LOC).length;route();
+function start(){prune();recs=merged();$('#dirty').hidden=!Object.keys(LOC).length;route()}
+$('#main').innerHTML='<p class="empty">Cargando recetas…</p>';
+fetch('recetas.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){if(!Array.isArray(a))throw 0;EMB=a;try{localStorage.setItem('recetario_cache',JSON.stringify(a))}catch(e){}})
+.catch(function(){try{var c=JSON.parse(localStorage.getItem('recetario_cache'));if(Array.isArray(c))EMB=c}catch(e){}}).then(start);
 </script>
 </body>
 </html>
