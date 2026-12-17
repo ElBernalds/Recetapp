@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="es"><head>
+<html lang="es">
+<head>
 <meta charset="UTF-8">
 <title>Recetario</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -52,15 +53,15 @@ details{margin-top:12px;font-size:.85rem}summary{cursor:pointer;color:var(--acce
 </style>
 </head>
 <body>
-<div id="app" class="">
+<div id="app">
 <aside>
 <a href="#" style="text-decoration:none"><h1>🍳 Recetario</h1></a>
 <input type="text" id="q" placeholder="Buscar receta o etiqueta…">
 <div id="list"></div>
 <div class="row"><button class="p" id="new">+ Nueva</button><button id="imp">Importar</button><button id="exp">Descargar recetario</button></div>
-<input type="file" id="file" accept=".json,.html,application/json,text/html" hidden="">
+<input type="file" id="file" accept=".json,.html,application/json,text/html" hidden>
 <div id="smsg" class="empty"></div>
-<div id="dirty" class="warn" hidden="">Tienes cambios guardados solo en este dispositivo. Pulsa «Publicar en GitHub» para verlos en todos los dispositivos.</div>
+<div id="dirty" class="warn" hidden>Tienes cambios guardados solo en este dispositivo. Pulsa «Publicar en GitHub» para verlos en todos los dispositivos.</div>
 <div class="row"><button id="pub">Publicar en GitHub</button></div>
 <details id="gh"><summary>Ajustes de GitHub</summary>
 <label class="l">Usuario</label><input type="text" id="g-o" autocomplete="off">
@@ -74,75 +75,8 @@ details{margin-top:12px;font-size:.85rem}summary{cursor:pointer;color:var(--acce
 </div>
 
 <script id="data" type="application/json">[
- {
-  "id": "consome-pollo",
-  "title": "Consomé de pollo asado",
-  "subtitle": "Por Ben Slater (Notes to Recipes)",
-  "tags": [
-   "Rinde ~2 L",
-   "Asado 200 °C, ~1 h",
-   "Olla a presión 2 h",
-   "Reposo toda la noche",
-   "Clarificado ~1 h"
-  ],
-  "ingredients": "**1** pollo de corral entero\n**200 g** de alas de pollo, partidas\n**2** cebollas grandes con piel, en gajos\n**3** zanahorias grandes, troceadas\n**3** tallos de apio, troceados\n**20 g** de sal\n**10 g** de bicarbonato sódico\n**5 g** de glutamato monosódico (MSG)\nAceite neutro (unas 2 cucharadas)\nTallos de perejil (opcional)\nCortezas de parmesano (opcional)\n**200 g** de claras de huevo\n**10 g** de hierbas duras (romero y tomillo)\n**2 L** de agua",
-  "steps": "Precalienta el horno a **200 °C**. Despieza el pollo en muslos, contramuslos, pechugas y alas. Tapa las **pechugas** y guárdalas en la nevera para el día siguiente.\n\nEn un bol grande mezcla la carcasa, los muslos, contramuslos, las alas y las **200 g de alas extra** con **dos tercios** de la cebolla, zanahoria y apio. Añade la **sal, el bicarbonato y el MSG** y mezcla con 2 cucharadas de aceite. Guarda en la nevera la verdura restante para mañana.\n\nExtiende todo en una bandeja en una capa uniforme y ásalo **~1 hora**, removiendo a la mitad, hasta que quede dorado intenso y algo pegado en algunas zonas.\n\nPasa todo a la olla a presión con los **2 L de agua**, los tallos de perejil y un par de cortezas de parmesano si las tienes. Desglasa la bandeja con un chorro de agua caliente, raspando con una espátula de plástico, y añádelo también.\n\nCierra la olla y cocina a presión **2 horas**. Deberás obtener un caldo color caoba y la carne casi deshecha; si la pruebas, tendrá poco sabor.\n\nCuela el caldo con un colador fino a un recipiente con tapa y déjalo en la nevera **toda la noche**.\n\nAl día siguiente, retira con una cuchara la grasa endurecida de la superficie y pasa el caldo a una cazuela grande.\n\nEn un robot de cocina tritura la verdura reservada, las **pechugas** y las **200 g de claras** hasta formar una pasta semilisa, parecida a unas gachas.\n\nEcha la mezcla al caldo, bate para combinar y pon la cazuela a fuego medio. Remueve de vez en cuando para que nada se pegue al fondo.\n\nCuando veas grumos grandes en la superficie, **deja de remover**. Lleva a un burbujeo mínimo, baja a fuego medio-bajo y cocina unos **60 minutos**. A los 15 minutos puedes abrir un pequeño agujero en el centro de la capa solidificada para ver cómo va: el caldo debe aclararse y oscurecerse, sin hervir con fuerza.\n\nForra un colador fino con gasa o paño y pon dentro las **hierbas duras**. Cuela el consomé cucharón a cucharón, rompiendo lo mínimo la capa superior.\n\nPuedes calentarlo y tomarlo enseguida, o enfriarlo en recipientes (aguanta unos días en la nevera y se congela muy bien). Sírvelo con un buen aceite de oliva.",
-  "note": "Si no tienes olla a presión, puedes hacerlo en la placa en unas 6 horas. Empieza con algo más de agua y ve rellenando para compensar la evaporación.",
-  "updated": 1765843200000
- },
- {
-  "title": "Crema catalana sous vide",
-  "subtitle": "",
-  "tags": [
-   "Rinde 5 botes de ~150 ml",
-   "Sous vide 83 °C, 1 h",
-   "Reposo previo 15 min",
-   "Enfriar 30 min y nevera"
-  ],
-  "cat": "",
-  "servings": 0,
-  "ingredients": "**10** huevos (solo se usan las yemas)\nVaina de vainilla\n**80 g** de azúcar\n**3 g** de sal\n**550 ml** de nata para montar",
-  "steps": "Separa las **yemas** de las claras de los **10 huevos**.\n\nAñade al bol de las yemas los **80 g de azúcar**, los **3 g de sal** y los **550 ml de nata para montar**.\n\nAbre la vaina de vainilla y recoge las semillas con el filo del cuchillo. Añádelas a la mezcla de yemas, mezcla y deja reposar **15 min**.\n\nRetira con una cuchara las burbujitas que suban a la superficie.\n\nReparte la mezcla en **5 botes de unos 150 ml** cada uno. Deja al menos **1 cm** libre en cada bote, porque al llevar huevo se expandirá al cocinarse.\n\nCierra bien los botes y cocínalos en baño Roner a **83 °C** durante **1 h**.\n\nUna vez cocinados, deja reposar **30 min** a temperatura ambiente y guárdalos después en la nevera.",
-  "note": "La receta solo usa las yemas de los 10 huevos. El original no indica la cantidad de vainilla (solo «vaina de vainilla»), cuánto tiempo debe estar en la nevera ni cómo servirla.",
-  "updated": 1797491909557,
-  "id": "crema-catalana-sous-vide"
- },
- {
-  "title": "Paella / arroz amb coses",
-  "subtitle": "",
-  "tags": [
-   "Fuego alto 7 min",
-   "Fuego bajo 5 min",
-   "Hasta consumir el caldo (socarrat)"
-  ],
-  "cat": "",
-  "servings": 0,
-  "ingredients": "# Sofrito\n**2** cebollas\n**4** tomates rama\n**1 cucharada** de pimentón dulce\n**1 pellizco** de azafrán\n# Caldo\n**500 g** de alitas\nCarcasa de **1** pollo\n**1** cebolla roja\n**2** tomates rama\n**1 cucharada** de pimentón dulce\n**2 L** de agua\n# Arroz\n**200 g** de arroz bomba\n**75 g** de sofrito\n**1 L** de caldo\nJudías verdes\n**1** conejo\n**1** pollo",
-  "steps": "Sofrito: sofríe las **2** cebollas picadas finas con buena cantidad de aceite de oliva y sal. Una vez pochadas, añade el pimentón y tuéstalo; haz lo mismo con el azafrán.\n\nSofrito: ten listos los tomates triturados para añadirlos rápidamente y que no se quemen las especias. Cocínalo bien y reduce hasta obtener una pasta. Tritura todo en el vaso de la batidora para que quede lo más liso posible.\n\nPaella: enciende la zona central del fuego y dora en ella el pollo y el conejo con aceite de oliva, dejándolos muy tostados. Retíralos y cocina las judías verdes hasta que queden tiernas; retíralas también.\n\nPaella: añade un poco más de aceite y el sofrito, seguido del arroz, para rehogarlo brevemente antes de añadir el caldo caliente. El fuego debe estar ALTO en este punto para que comience a hervir de inmediato.\n\nPaella: extiende el arroz por toda la paella buscando el menor grosor posible. Prueba de sal cuando aún quede bastante líquido para poder rectificar.\n\nPaella: añade las piezas de pollo y conejo para que se cocinen completamente.\n\nEl fuego:\nAlto durante los primeros 7 min.\nBajo durante los siguientes 5 min.\nSube el fuego en el centro y déjalo medio-bajo en los bordes hasta consumir todo el caldo (socarrat).",
-  "note": "El original no explica cómo se prepara el caldo (solo da sus ingredientes). Tampoco indica el número de raciones ni las cantidades de pollo, conejo y judías verdes.",
-  "updated": 1797491905116,
-  "id": "paella-arroz-amb-coses"
- },
- {
-  "id": "bolonesa-500",
-  "title": "Salsa boloñesa a cocción lenta (500 g por carne)",
-  "subtitle": "Por J. Kenji López-Alt (Serious Eats), escalada ×10/9 para olla de hierro fundido de 6,9 L",
-  "tags": [
-   "Horno 150 °C",
-   "Cocción 4 h 55 min",
-   "Rinde ~4,1–4,2 kg",
-   "9–11 raciones"
-  ],
-  "ingredients": "**1,1 L** de caldo de pollo bajo en sal\n**33–50 g** (aprox. 5 sobres) de gelatina neutra en polvo\n**890 g** de tomates enteros pelados en lata (San Marzano)\n**250 g** de hígados de pollo finamente picados\n**67 ml** de aceite de oliva virgen extra\n**500 g** de vaca picada (aguja, ~20 % de grasa)\n**500 g** de cerdo picado (aguja o lomo, ~20 % de grasa)\n**500 g** de cordero picado (hombro, ~20 % de grasa)\n**67 g** de mantequilla sin sal\n**250 g** de panceta en dados pequeños\n**250 g** de cebolla grande finamente picada\n**250 g** de zanahorias finamente picadas\n**250 g** de apio finamente picado\n**4 o 5 dientes** de ajo picados\n**28 g** de salvia fresca picada\n**56 g** de perejil fresco picado (~28 g sofrito + ~28 g final)\n**530 ml** de vino blanco o tinto seco\n**260 ml** de leche entera\n**2 hojas** de laurel\n**260 ml** de nata para montar\n**95 g** de parmesano finamente rallado\n**33 ml** de salsa de pescado (tipo Red Boat)\nSal y pimienta negra recién molida\n**~1 kg** de pasta para servir (pappardelle, tagliatelle o penne)",
-  "steps": "Coloca la rejilla en posición media-baja y precalienta el horno a **150 °C**. Pon el **caldo** en una jarra grande y espolvorea la **gelatina**. Resérvalo. Tritura los **tomates** con batidora de brazo y, aparte, los **hígados** en un recipiente estrecho.\n\nCalienta el **aceite** en la olla (6,9 L) a fuego alto. Añade las tres carnes, salpimenta y cocina deshaciendo los grumos hasta que pierdan el color rosado, unos 10 min (si suelta mucho líquido, hazlo en dos tandas). Retira del fuego e incorpora los **hígados triturados**.\n\nMientras, en una sartén grande a fuego medio-alto cocina la **mantequilla** y la **panceta** unos 8 min, sin que se doren. Añade **cebolla, zanahoria, apio, ajo, salvia** y **la mitad del perejil (~28 g)** y saltea unos 8 min hasta que estén tiernos sin dorarse. Pasa todo a la carne.\n\nVuelve a poner la olla a fuego alto y cocina, removiendo, hasta que se evapore la mayor parte del líquido, unos 10 min más.\n\nAñade el **vino** y cocina hasta que se evapore casi del todo. Agrega el **caldo con gelatina**, los **tomates**, la **leche** y el **laurel**. Salpimenta suavemente.\n\nLleva a hervor suave y pasa la olla al horno, **destapada**. Cocina 3–4 h (puede necesitar algo más con esta cantidad), removiendo y despegando los bordes de vez en cuando, hasta que el líquido casi desaparezca y la salsa quede densa bajo una capa espesa de grasa. Si pasadas 4 h sigue líquida, termina en la placa a hervor vivo, removiendo.\n\nRetira con cuidado la grasa y deja unos **260 ml**. (Alternativa: enfría en la nevera toda la noche, quita la grasa solidificada y reserva esa cantidad para añadirla al recalentar.)\n\nIncorpora la **nata**, el **parmesano**, la **salsa de pescado** y el **perejil restante (~28 g)**. Lleva a ebullición removiendo para emulsionar. Rectifica de sal y pimienta. Se conserva 1 semana en la nevera o se congela.\n\nPara servir: calienta la salsa. Cuece la pasta en agua bien salada hasta que esté al dente y reserva ½ taza (~120 ml) del agua. Devuelve la pasta a la olla con la salsa justa para cubrirla y algo de agua de cocción. Cocina a fuego alto ~30 s hasta que espese y envuelva la pasta. Sirve con parmesano aparte.",
-  "note": "Escalada ×10/9 desde el original (450 g por carne). Los tiempos son los del original; con más volumen la reducción puede tardar 30–45 min más. Manipula la olla llena con manoplas firmes y una bandeja debajo.",
-  "updated": 1765843200000
- },
- {
-  "id": "_cats",
-  "cats": [],
-  "updated": 1797491914334
- }
+{"id":"bolonesa-500","title":"Salsa boloñesa a cocción lenta (500 g por carne)","subtitle":"Por J. Kenji López-Alt (Serious Eats), escalada ×10/9 para olla de hierro fundido de 6,9 L","tags":["Horno 150 °C","Cocción 4 h 55 min","Rinde ~4,1–4,2 kg","9–11 raciones"],"ingredients":"**1,1 L** de caldo de pollo bajo en sal\n**33–50 g** (aprox. 5 sobres) de gelatina neutra en polvo\n**890 g** de tomates enteros pelados en lata (San Marzano)\n**250 g** de hígados de pollo finamente picados\n**67 ml** de aceite de oliva virgen extra\n**500 g** de vaca picada (aguja, ~20 % de grasa)\n**500 g** de cerdo picado (aguja o lomo, ~20 % de grasa)\n**500 g** de cordero picado (hombro, ~20 % de grasa)\n**67 g** de mantequilla sin sal\n**250 g** de panceta en dados pequeños\n**250 g** de cebolla grande finamente picada\n**250 g** de zanahorias finamente picadas\n**250 g** de apio finamente picado\n**4 o 5 dientes** de ajo picados\n**28 g** de salvia fresca picada\n**56 g** de perejil fresco picado (~28 g sofrito + ~28 g final)\n**530 ml** de vino blanco o tinto seco\n**260 ml** de leche entera\n**2 hojas** de laurel\n**260 ml** de nata para montar\n**95 g** de parmesano finamente rallado\n**33 ml** de salsa de pescado (tipo Red Boat)\nSal y pimienta negra recién molida\n**~1 kg** de pasta para servir (pappardelle, tagliatelle o penne)","steps":"Coloca la rejilla en posición media-baja y precalienta el horno a **150 °C**. Pon el **caldo** en una jarra grande y espolvorea la **gelatina**. Resérvalo. Tritura los **tomates** con batidora de brazo y, aparte, los **hígados** en un recipiente estrecho.\n\nCalienta el **aceite** en la olla (6,9 L) a fuego alto. Añade las tres carnes, salpimenta y cocina deshaciendo los grumos hasta que pierdan el color rosado, unos 10 min (si suelta mucho líquido, hazlo en dos tandas). Retira del fuego e incorpora los **hígados triturados**.\n\nMientras, en una sartén grande a fuego medio-alto cocina la **mantequilla** y la **panceta** unos 8 min, sin que se doren. Añade **cebolla, zanahoria, apio, ajo, salvia** y **la mitad del perejil (~28 g)** y saltea unos 8 min hasta que estén tiernos sin dorarse. Pasa todo a la carne.\n\nVuelve a poner la olla a fuego alto y cocina, removiendo, hasta que se evapore la mayor parte del líquido, unos 10 min más.\n\nAñade el **vino** y cocina hasta que se evapore casi del todo. Agrega el **caldo con gelatina**, los **tomates**, la **leche** y el **laurel**. Salpimenta suavemente.\n\nLleva a hervor suave y pasa la olla al horno, **destapada**. Cocina 3–4 h (puede necesitar algo más con esta cantidad), removiendo y despegando los bordes de vez en cuando, hasta que el líquido casi desaparezca y la salsa quede densa bajo una capa espesa de grasa. Si pasadas 4 h sigue líquida, termina en la placa a hervor vivo, removiendo.\n\nRetira con cuidado la grasa y deja unos **260 ml**. (Alternativa: enfría en la nevera toda la noche, quita la grasa solidificada y reserva esa cantidad para añadirla al recalentar.)\n\nIncorpora la **nata**, el **parmesano**, la **salsa de pescado** y el **perejil restante (~28 g)**. Lleva a ebullición removiendo para emulsionar. Rectifica de sal y pimienta. Se conserva 1 semana en la nevera o se congela.\n\nPara servir: calienta la salsa. Cuece la pasta en agua bien salada hasta que esté al dente y reserva ½ taza (~120 ml) del agua. Devuelve la pasta a la olla con la salsa justa para cubrirla y algo de agua de cocción. Cocina a fuego alto ~30 s hasta que espese y envuelva la pasta. Sirve con parmesano aparte.","note":"Escalada ×10/9 desde el original (450 g por carne). Los tiempos son los del original; con más volumen la reducción puede tardar 30–45 min más. Manipula la olla llena con manoplas firmes y una bandeja debajo.","updated":1765843200000},
+{"id":"consome-pollo","title":"Consomé de pollo asado","subtitle":"Por Ben Slater (Notes to Recipes)","tags":["Rinde ~2 L","Asado 200 °C, ~1 h","Olla a presión 2 h","Reposo toda la noche","Clarificado ~1 h"],"ingredients":"**1** pollo de corral entero\n**200 g** de alas de pollo, partidas\n**2** cebollas grandes con piel, en gajos\n**3** zanahorias grandes, troceadas\n**3** tallos de apio, troceados\n**20 g** de sal\n**10 g** de bicarbonato sódico\n**5 g** de glutamato monosódico (MSG)\nAceite neutro (unas 2 cucharadas)\nTallos de perejil (opcional)\nCortezas de parmesano (opcional)\n**200 g** de claras de huevo\n**10 g** de hierbas duras (romero y tomillo)\n**2 L** de agua","steps":"Precalienta el horno a **200 °C**. Despieza el pollo en muslos, contramuslos, pechugas y alas. Tapa las **pechugas** y guárdalas en la nevera para el día siguiente.\n\nEn un bol grande mezcla la carcasa, los muslos, contramuslos, las alas y las **200 g de alas extra** con **dos tercios** de la cebolla, zanahoria y apio. Añade la **sal, el bicarbonato y el MSG** y mezcla con 2 cucharadas de aceite. Guarda en la nevera la verdura restante para mañana.\n\nExtiende todo en una bandeja en una capa uniforme y ásalo **~1 hora**, removiendo a la mitad, hasta que quede dorado intenso y algo pegado en algunas zonas.\n\nPasa todo a la olla a presión con los **2 L de agua**, los tallos de perejil y un par de cortezas de parmesano si las tienes. Desglasa la bandeja con un chorro de agua caliente, raspando con una espátula de plástico, y añádelo también.\n\nCierra la olla y cocina a presión **2 horas**. Deberás obtener un caldo color caoba y la carne casi deshecha; si la pruebas, tendrá poco sabor.\n\nCuela el caldo con un colador fino a un recipiente con tapa y déjalo en la nevera **toda la noche**.\n\nAl día siguiente, retira con una cuchara la grasa endurecida de la superficie y pasa el caldo a una cazuela grande.\n\nEn un robot de cocina tritura la verdura reservada, las **pechugas** y las **200 g de claras** hasta formar una pasta semilisa, parecida a unas gachas.\n\nEcha la mezcla al caldo, bate para combinar y pon la cazuela a fuego medio. Remueve de vez en cuando para que nada se pegue al fondo.\n\nCuando veas grumos grandes en la superficie, **deja de remover**. Lleva a un burbujeo mínimo, baja a fuego medio-bajo y cocina unos **60 minutos**. A los 15 minutos puedes abrir un pequeño agujero en el centro de la capa solidificada para ver cómo va: el caldo debe aclararse y oscurecerse, sin hervir con fuerza.\n\nForra un colador fino con gasa o paño y pon dentro las **hierbas duras**. Cuela el consomé cucharón a cucharón, rompiendo lo mínimo la capa superior.\n\nPuedes calentarlo y tomarlo enseguida, o enfriarlo en recipientes (aguanta unos días en la nevera y se congela muy bien). Sírvelo con un buen aceite de oliva.","note":"Si no tienes olla a presión, puedes hacerlo en la placa en unas 6 horas. Empieza con algo más de agua y ve rellenando para compensar la evaporación.","updated":1765843200000}
 ]</script>
 
 <script>
@@ -187,7 +121,7 @@ function prune(){var ch=false;Object.keys(LOC).forEach(function(id){var l=LOC[id
   if((!e&&l.del)||(e&&(l.del||l.updated||0)<=(e.updated||0))){delete LOC[id];ch=true}});if(ch)sv()}
 function refresh(){recs=merged();$('#dirty').hidden=!Object.keys(LOC).length;renderAll()}
 
-var UNC='Sin clasificar';
+var UNC='Sin clasificar',QA='';
 function cid(n){return n?'cat-'+slug(n):'cat-sin-clasificar'}
 function catName(id){if(id=='cat-sin-clasificar')return '';var f=CATS.filter(function(c){return cid(c)==id})[0];return f===undefined?null:f}
 function catOf(r){return r.cat&&CATS.indexOf(r.cat)>-1?r.cat:''}
@@ -201,21 +135,29 @@ function delCat(a){recs.forEach(function(r){if(r.cat==a)putCat(r.id,'')});setCat
 function cnt(n){return recs.filter(function(r){return catOf(r)==n}).length}
 function renderList(){
   var it=function(n){var id=cid(n),k=cnt(n);return '<a class="item'+(cc==id?' on':'')+'" href="#'+id+'"><b>📁 '+esc(n||UNC)+'</b><small>'+k+(k==1?' receta':' recetas')+'</small></a>'};
-  $('#list').innerHTML='<a class="item'+(!cur&&!cc?' on':'')+'" href="#"><b>🏠 Inicio</b></a>'+it('')+CATS.map(function(c){return it(c)}).join('');
+  $('#list').innerHTML='<a class="item'+(!cur&&!cc?' on':'')+'" href="#"><b>🏠 Inicio</b></a><a class="item'+(cc=='todas'?' on':'')+'" href="#todas"><b>📖 Todas las recetas</b><small>'+recs.length+(recs.length==1?' receta':' recetas')+'</small></a>'+it('')+CATS.map(function(c){return it(c)}).join('');
 }
+function allview(){
+  $('#main').innerHTML='<a class="back" href="#">← Categorías</a><h1>📖 Todas las recetas</h1><input type="text" id="qa" placeholder="Buscar en todas las recetas…" autocomplete="off" style="margin-bottom:12px"><div id="alist"></div>';
+  $('#qa').value=QA;fillAll()}
+function fillAll(){var q=QA.trim().toLowerCase(),last='',h='';
+  recs.filter(function(r){return !q||(r.title+' '+(r.tags||[]).join(' ')+' '+(r.ingredients||'')).toLowerCase().indexOf(q)>-1}).forEach(function(r){
+    var L=r.title.charAt(0).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    if(L!=last){h+='<h3>'+esc(L)+'</h3>';last=L}h+=recRow(r)});
+  $('#alist').innerHTML=h||'<p class="empty">No hay recetas que coincidan.</p>'}
 function recRow(r){var c=catOf(r)||UNC;return '<div class="it"><a class="item" href="#'+r.id+'"><b>'+esc(r.title)+'</b><small>'+esc(c+((r.tags||[]).length?' · '+r.tags.join(' · '):''))+'</small></a>'+catsel(r)+'</div>'}
 function results(q){var l=recs.filter(function(r){return (r.title+' '+(r.tags||[]).join(' ')+' '+(r.ingredients||'')).toLowerCase().indexOf(q)>-1});
   $('#main').innerHTML='<h1>Resultados</h1>'+(l.map(recRow).join('')||'<p class="empty">No hay recetas que coincidan.</p>')}
 function home(){
   var fold=function(n,fixed){var k=cnt(n);return '<div class="fold"><a class="fl" href="#'+cid(n)+'"><span>📁</span><b>'+esc(n||UNC)+'</b><small>'+k+(k==1?' receta':' recetas')+'</small></a>'+(fixed?'':'<div class="fa"><button data-a="cren" data-c="'+esc(n)+'">Renombrar</button><button class="d" data-a="cdel" data-c="'+esc(n)+'">Eliminar</button></div>')+'</div>'};
-  $('#main').innerHTML='<h1>Categorías</h1><div class="row"><button class="p" data-a="cnew">+ Nueva categoría</button></div><div class="grid">'+fold('',true)+CATS.map(function(c){return fold(c)}).join('')+'</div>'}
-function catview(){var n=catName(cc);if(n===null)return home();
+  $('#main').innerHTML='<h1>Categorías</h1><div class="row"><button class="p" data-a="cnew">+ Nueva categoría</button></div><div class="grid"><div class="fold"><a class="fl" href="#todas"><span>📖</span><b>Todas las recetas</b><small>'+recs.length+(recs.length==1?' receta':' recetas')+'</small></a></div>'+fold('',true)+CATS.map(function(c){return fold(c)}).join('')+'</div>'}
+function catview(){if(cc=='todas')return allview();var n=catName(cc);if(n===null)return home();
   $('#main').innerHTML='<a class="back" href="#">← Categorías</a><h1>📁 '+esc(n||UNC)+'</h1>'+(recs.filter(function(r){return catOf(r)==n}).map(recRow).join('')||'<p class="empty">No hay recetas en esta categoría.</p>')}
 function renderMain(){
   var r=recs.filter(function(x){return x.id==cur})[0],M=$('#main'),q=$('#q').value.trim().toLowerCase();
   $('#app').classList.toggle('showing',!!cur||!!cc||mode=='new');
   if(mode=='new'||(mode=='edit'&&r))return form(mode=='edit'?r:{cat:pre});
-  if(!r){if(q)return results(q);if(cc)return catview();return home()}
+  if(!r){if(cc)return catview();if(q)return results(q);return home()}
   var n=0,f=fac(r),h='<a class="back" href="#'+cid(catOf(r))+'">← '+esc(catOf(r)||UNC)+'</a><h1>'+esc(r.title)+'</h1>';
   if(r.subtitle)h+='<p class="sub">'+esc(r.subtitle)+'</p>';
   h+='<div class="tags">'+(r.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>';
@@ -255,7 +197,7 @@ function save(){
   LOC[id]={title:t,subtitle:v('sub').trim(),tags:v('tags').split(',').map(function(s){return s.trim()}).filter(Boolean),cat:v('cat'),servings:parseFloat(v('serv').replace(',','.'))||0,ingredients:v('ing'),steps:v('steps'),note:v('note').trim(),updated:Date.now()};
   sv();cur=id;mode='view';location.hash=id;refresh();
 }
-function route(){if(skipR){skipR=false;return}var h=location.hash.slice(1);if(h)$('#q').value='';if(h.indexOf('cat-')==0){cc=h;cur=null}else{cc=null;cur=h||null}mode='view';renderAll();window.scrollTo(0,0)}
+function route(){if(skipR){skipR=false;return}var h=location.hash.slice(1);if(h)$('#q').value='';if(h!='todas')QA='';if(h.indexOf('cat-')==0||h=='todas'){cc=h;cur=null}else{cc=null;cur=h||null}mode='view';renderAll();window.scrollTo(0,0)}
 function renderAll(){renderList();renderMain()}
 
 document.addEventListener('click',function(e){
@@ -271,6 +213,7 @@ document.addEventListener('click',function(e){
   if(a=='del'){if(b.dataset.s){var id=cur;LOC[id]={del:Date.now()};sv();location.hash='';refresh()}else{b.dataset.s=1;b.textContent='¿Seguro? Pulsa otra vez'}}
 });
 document.addEventListener('change',function(e){if(e.target.id!='sc')return;var v=parseFloat(e.target.value);ls('rc_'+cur+'_n',v>0?String(v):null);renderMain()});
+document.addEventListener('input',function(e){if(e.target.id=='qa'){QA=e.target.value;fillAll()}});
 document.addEventListener('change',function(e){var id=e.target.getAttribute&&e.target.getAttribute('data-mv');if(!id)return;putCat(id,e.target.value);sv();refresh()});
 $('#q').oninput=function(){if(location.hash)location.hash='';renderAll()};
 $('#new').onclick=function(){pre=cc?(catName(cc)||''):'';mode='new';cur=null;cc=null;if(location.hash.slice(1))skipR=true;location.hash='';renderAll()};
@@ -320,6 +263,5 @@ $('#pub').onclick=function(){
 window.addEventListener('hashchange',route);
 prune();recs=merged();$('#dirty').hidden=!Object.keys(LOC).length;route();
 </script>
-
-
-</body></html>
+</body>
+</html>
